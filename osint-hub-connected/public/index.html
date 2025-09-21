@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>OSINT Hub — Phone, Vehicle & UPI</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-50 font-sans text-slate-800">
+  <header class="max-w-6xl mx-auto p-6">
+    <h1 class="text-2xl font-semibold">🔍 OSINT Hub</h1>
+    <p class="text-sm text-gray-500">Phone • Vehicle • UPI search</p>
+  </header>
+
+  <main class="max-w-6xl mx-auto p-6 space-y-6">
+    <div>
+      <h2>📱 Phone Search</h2>
+      <form id="phone-form">
+        <input id="phone-input" type="text" placeholder="Enter phone" />
+        <button>Search</button>
+      </form>
+      <div id="phone-output"></div>
+    </div>
+
+    <div>
+      <h2>🚗 Vehicle Search</h2>
+      <form id="vehicle-form">
+        <input id="vehicle-input" type="text" placeholder="Enter RC number" />
+        <button>Search</button>
+      </form>
+      <div id="vehicle-output"></div>
+    </div>
+
+    <div>
+      <h2>💳 UPI Search</h2>
+      <form id="upi-form">
+        <input id="upi-input" type="text" placeholder="Enter UPI ID" />
+        <button>Search</button>
+      </form>
+      <div id="upi-output"></div>
+    </div>
+  </main>
+
+  <script>
+    const PHONE_API_URL = "/api/phone";
+    const VEHICLE_API_URL = "/api/vehicle";
+    const UPI_API_URL = "/api/upi";
+
+    async function fetchData(url, out) {
+      try {
+        const res = await fetch(url);
+        const data = await res.json();
+        document.getElementById(out).textContent = JSON.stringify(data, null, 2);
+      } catch (e) {
+        document.getElementById(out).textContent = "Error: " + e.message;
+      }
+    }
+
+    document.getElementById("phone-form").addEventListener("submit", e => {
+      e.preventDefault();
+      const v = document.getElementById("phone-input").value;
+      fetchData(`${PHONE_API_URL}?mobile=${encodeURIComponent(v)}`, "phone-output");
+    });
+
+    document.getElementById("vehicle-form").addEventListener("submit", e => {
+      e.preventDefault();
+      const v = document.getElementById("vehicle-input").value;
+      fetchData(`${VEHICLE_API_URL}?rc_number=${encodeURIComponent(v)}`, "vehicle-output");
+    });
+
+    document.getElementById("upi-form").addEventListener("submit", e => {
+      e.preventDefault();
+      const v = document.getElementById("upi-input").value;
+      fetchData(`${UPI_API_URL}?upi_id=${encodeURIComponent(v)}`, "upi-output");
+    });
+  </script>
+</body>
+</html>
